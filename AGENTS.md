@@ -38,6 +38,7 @@ Check these and tell the user what's missing rather than guessing:
   on first use). The first transcription downloads Apple's speech model.
 - Keep capture at the card's native format; downmixing during capture lost the speech.
 - Stay on `SpeechAnalyzer`. `SFSpeechRecognizer` fails on Macs with Siri/Dictation disabled.
-- Run `./test/selftest.sh` (local only) and `shellcheck *.sh test/*.sh` (CI runs this), then verify with a
+- Run `./test/selftest.sh` (local only) and `shellcheck *.sh test/*.sh scripts/*.sh` (CI runs this), then verify with a
   real `./listen.sh` run against a Roku.
 - User-facing changes: add a line under `## Unreleased` in `CHANGELOG.md`.
+- Releasing is `scripts/release.sh <patch|minor|major>` from `main`; only do it when the user asks.
