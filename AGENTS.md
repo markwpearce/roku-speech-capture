@@ -10,9 +10,11 @@ Check these and tell the user what's missing rather than guessing:
 - macOS 26+ (`sw_vers`), Xcode command line tools (`swiftc`), and `ffmpeg`.
 - `ROKU_HOST` and `ROKU_PASSWORD` set, and `ROKUBOT` pointing at a `rokubot` binary (or
   `rokubot` on `PATH`).
-- A USB HDMI capture card connected. List audio devices with
-  `ffmpeg -f avfoundation -list_devices true -i ""` and pass the name or index with `-d` if
-  it isn't "USB3 Digital Audio".
+- An audio input: a USB HDMI capture card (best) or a microphone near the TV. List devices
+  with `ffmpeg -f avfoundation -list_devices true -i ""` and pass the name or index with `-d`
+  if it isn't "USB3 Digital Audio". With a mic, the terminal needs microphone permission;
+  without it every run returns `(no speech)`, so check that before blaming the channel.
+- `./test/selftest.sh` passes (checks the transcriber without the Roku).
 - Audio Guide turned on, on the Roku (Settings > Accessibility, or press `*` four times).
 
 ## Using it
@@ -36,4 +38,6 @@ Check these and tell the user what's missing rather than guessing:
   on first use). The first transcription downloads Apple's speech model.
 - Keep capture at the card's native format; downmixing during capture lost the speech.
 - Stay on `SpeechAnalyzer`. `SFSpeechRecognizer` fails on Macs with Siri/Dictation disabled.
-- No test suite; verify changes with a real `./listen.sh` run against a Roku.
+- Run `./test/selftest.sh` (local only) and `shellcheck *.sh test/*.sh` (CI runs this), then verify with a
+  real `./listen.sh` run against a Roku.
+- User-facing changes: add a line under `## Unreleased` in `CHANGELOG.md`.
