@@ -24,6 +24,24 @@ export ROKU_HOST=... ROKU_PASSWORD=... ROKUBOT=/path/to/node_modules/.bin/rokubo
 Transcripts are one run-on string per call; to tell which key said what, call it once per key.
 Short clips can come back empty or a word off ("Dar" for "Bar"); keep a `-o` copy to replay.
 
+### Using a microphone instead
+
+No capture card? Point `-d` at any mic (`-d "MacBook Pro Microphone"` or its index from the
+device list). Your terminal app needs microphone permission (System Settings > Privacy &
+Security > Microphone), otherwise you just get `(no speech)`. Accuracy drops with room noise
+and distance, and anything said in the room gets transcribed too.
+
+## Checking it works
+
+`./test/selftest.sh` speaks a known phrase with `say` and transcribes it, no Roku needed. CI
+runs it plus `shellcheck` on every PR.
+
+## Versions
+
+Releases are git tags (`v0.1.0`, ...) with notes in [CHANGELOG.md](CHANGELOG.md);
+`./listen.sh -v` prints the version you have. To cut one: bump `VERSION`, add a changelog
+entry, merge, then `git tag v$(cat VERSION) && git push --tags` (CI makes the GitHub release).
+
 ## With coding agents
 
 See [AGENTS.md](AGENTS.md) (also loaded by Claude Code via `CLAUDE.md`) for the setup checks and

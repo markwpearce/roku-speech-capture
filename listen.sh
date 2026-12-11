@@ -2,7 +2,9 @@
 # Records what a Roku says (via an HDMI capture card) while pressing keys, then transcribes it on-device.
 #
 # Usage: listen.sh [-d device] [-g gap] [-t tail] [-o out.wav] <key> [key...]
-#   -d  avfoundation audio device index or name (default: "USB3 Digital Audio")
+#        listen.sh -v
+#   -d  avfoundation audio device index or name (default: "USB3 Digital Audio"); a mic works too
+#   -v  print the version
 #   -g  seconds between key presses (default 3)
 #   -t  seconds to keep recording after the last key (default 4)
 #   -o  keep the recording at this path
@@ -12,9 +14,10 @@
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 device="USB3 Digital Audio"; gap=3; tail=4; out=""
-while getopts "d:g:t:o:" opt; do
+while getopts "d:g:t:o:v" opt; do
   case $opt in
     d) device="$OPTARG" ;; g) gap="$OPTARG" ;; t) tail="$OPTARG" ;; o) out="$OPTARG" ;;
+    v) cat "$here/VERSION"; exit 0 ;;
     *) exit 2 ;;
   esac
 done
