@@ -12,7 +12,12 @@ struct Transcribe {
       let locale = Locale(identifier: "en-US")
       let transcriber = SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [])
       // the model download fails with "not subscribed" unless the locale is reserved first
-      _ = try await AssetInventory.reserve(locale: locale)
+      guard SpeechTranscriber.isAvailable else {
+        print("ERROR: on-device transcription isn't available on this Mac")
+        exit(1)
+      }
+      let reserved = try await AssetInventory.reserve(locale: locale)
+      if !reserved { FileHandle.standardError.write("couldn't reserve \(locale.identifier) (reserved: \(await AssetInventory.reservedLocales))\n".data(using: .utf8)!) }
       if let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
         FileHandle.standardError.write("installing speech assets...\n".data(using: .utf8)!)
         try await request.downloadAndInstall()
