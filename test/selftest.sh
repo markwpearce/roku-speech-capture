@@ -6,7 +6,7 @@ here="$(cd "$(dirname "$0")/.." && pwd)"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 phrase="Settings menu, button, three of eight"
 say -o "$tmp/phrase.wav" --data-format=LEI16@22050 "$phrase"
-got="$("$here/bin/transcribe" "$tmp/phrase.wav")"
+got="$("$here/bin/transcribe" "$tmp/phrase.wav")" || { echo "FAIL: $got" >&2; exit 1; }
 echo "said: $phrase"
 echo "got:  $got"
 norm() { tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9 '; }
