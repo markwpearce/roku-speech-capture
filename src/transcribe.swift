@@ -11,7 +11,6 @@ struct Transcribe {
     do {
       let locale = Locale(identifier: "en-US")
       let transcriber = SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [])
-      // the model download fails with "not subscribed" unless the locale is reserved first
       guard SpeechTranscriber.isAvailable else {
         print("ERROR: on-device transcription isn't available on this Mac")
         exit(1)

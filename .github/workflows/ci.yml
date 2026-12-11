@@ -9,9 +9,4 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: shellcheck *.sh test/*.sh
-  build-and-selftest:
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v5
-      - run: ./build.sh
-      - run: ./test/selftest.sh
+  # No macOS build/selftest job: on-device speech assets won't install on GitHub's macOS VMs

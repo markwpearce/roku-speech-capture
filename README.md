@@ -33,8 +33,9 @@ and distance, and anything said in the room gets transcribed too.
 
 ## Checking it works
 
-`./test/selftest.sh` speaks a known phrase with `say` and transcribes it, no Roku needed. CI
-runs it plus `shellcheck` on every PR.
+`./test/selftest.sh` speaks a known phrase with `say` and transcribes it, no Roku needed. Run
+it locally; CI only runs `shellcheck`, since the speech model won't install on GitHub's macOS
+runners.
 
 ## Versions
 
