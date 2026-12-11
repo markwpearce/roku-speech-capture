@@ -8,5 +8,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - run: shellcheck *.sh test/*.sh
+      - run: shellcheck *.sh test/*.sh scripts/*.sh
   # No macOS build/selftest job: on-device speech assets won't install on GitHub's macOS VMs

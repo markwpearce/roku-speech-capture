@@ -12,7 +12,7 @@
 # Needs ROKU_HOST/ROKU_PASSWORD in the environment and ROKUBOT pointing at a rokubot binary
 # (default: rokubot on PATH).
 set -euo pipefail
-here="$(cd "$(dirname "$0")" && pwd)"
+here="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 device="USB3 Digital Audio"; gap=3; tail=4; out=""
 while getopts "d:g:t:o:v" opt; do
   case $opt in

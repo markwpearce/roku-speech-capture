@@ -1,7 +1,10 @@
 name: Release
+# Publishes vX.Y.Z (tag + GitHub release from its CHANGELOG entry) when VERSION on main
+# isn't released yet. scripts/release.sh opens the PR that bumps it.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
@@ -9,11 +12,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Check tag matches VERSION
-        run: test "${GITHUB_REF_NAME#v}" = "$(cat VERSION)"
-      - name: Create release from the changelog entry
+      - name: Release VERSION if it isn't already
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          awk -v v="${GITHUB_REF_NAME#v}" '$0=="## "v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
-          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md
+          v="$(cat VERSION)"
+          if gh release view "v$v" >/dev/null 2>&1; then echo "v$v is already released"; exit 0; fi
+          awk -v v="$v" '$0=="## "v{f=1;next} /^## /{f=0} f' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md || { echo "no '## $v' entry in CHANGELOG.md"; exit 1; }
+          gh release create "v$v" --target "$GITHUB_SHA" --title "v$v" --notes-file notes.md
