@@ -24,8 +24,17 @@ export ROKU_HOST=... ROKU_PASSWORD=... ROKUBOT=/path/to/node_modules/.bin/rokubo
 Transcripts are one run-on string per call; to tell which key said what, call it once per key.
 Short clips can come back empty or a word off ("Dar" for "Bar"); keep a `-o` copy to replay.
 
+## With coding agents
+
+See [AGENTS.md](AGENTS.md) (also loaded by Claude Code via `CLAUDE.md`) for the setup checks and
+usage tips an agent needs to drive `listen.sh` while working on a Roku channel.
+
 ## Notes
 
 - Record at the card's native format. Capturing straight to 16 kHz mono lost the speech.
 - `SFSpeechRecognizer` (the older API) refuses to run when Siri and Dictation are disabled, as
   on managed Macs. `SpeechAnalyzer` doesn't need them.
+
+## License
+
+MIT
