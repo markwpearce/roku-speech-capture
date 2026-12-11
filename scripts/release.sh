@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 die() { echo "release: $*" >&2; exit 1; }
 [ $# -eq 1 ] || die "usage: scripts/release.sh <patch|minor|major|X.Y.Z>"
 [ "$(git branch --show-current)" = main ] || die "run from main"
-git diff --quiet && git diff --cached --quiet || die "commit or stash your changes first"
+if ! git diff --quiet || ! git diff --cached --quiet; then die "commit or stash your changes first"; fi
 git pull -q --ff-only
 
 cur="$(cat VERSION)"
