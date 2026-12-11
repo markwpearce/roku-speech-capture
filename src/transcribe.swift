@@ -11,6 +11,8 @@ struct Transcribe {
     do {
       let locale = Locale(identifier: "en-US")
       let transcriber = SpeechTranscriber(locale: locale, transcriptionOptions: [], reportingOptions: [], attributeOptions: [])
+      // the model download fails with "not subscribed" unless the locale is reserved first
+      _ = try await AssetInventory.reserve(locale: locale)
       if let request = try await AssetInventory.assetInstallationRequest(supporting: [transcriber]) {
         FileHandle.standardError.write("installing speech assets...\n".data(using: .utf8)!)
         try await request.downloadAndInstall()
